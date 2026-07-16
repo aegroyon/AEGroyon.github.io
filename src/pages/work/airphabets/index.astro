@@ -1,0 +1,56 @@
+---
+import ProjectCaseStudy from '../../../layouts/ProjectCaseStudy.astro';
+import { siteContent } from '../../../data/site';
+import cover from '../../../assets/images/projects/airphabets.jpg';
+
+const project = siteContent.projects[2];
+---
+
+<ProjectCaseStudy project={project} image={cover} imageAlt="Airphabets mobile welcome screen with a cloud character holding a pencil" description="Airphabets is a mobile and smartwatch learning project selected among the Top 16 teams in the ASEAN AI Hackathon 2026.">
+  <section class="case-body shell section-pad">
+    <div class="case-nav" data-reveal>
+      <p class="eyebrow">Case study / contents</p>
+      <nav aria-label="Case study sections"><a href="#purpose">Purpose</a><a href="#system">System</a><a href="#role">Role</a><a href="#recognition">Recognition</a></nav>
+    </div>
+    <div class="case-content">
+      <section id="purpose" class="case-section" data-reveal>
+        <p class="eyebrow">01 / Purpose</p>
+        <h2>Reading and writing activities built around motion.</h2>
+        <p>Airphabets connects an Android phone and Samsung Galaxy smartwatch in a learning experience organized around motion-based reading and writing activities.</p>
+        <p>The project was developed by the four-member JojiTech team over approximately one year and entered in the ASEAN AI Hackathon 2026.</p>
+      </section>
+
+      <section id="system" class="case-section" data-reveal>
+        <p class="eyebrow">02 / System</p>
+        <h2>Mobile, wearable, and shared modules in one application architecture.</h2>
+        <p>The project configuration supports Kotlin, Jetpack Compose, Wear OS, Google Play Services’ wearable data layer, local persistence with Room and DataStore, and TensorFlow Lite for watch-side inference.</p>
+        <ul class="tag-list" aria-label="Verified technologies">{project.technologies.map((technology) => <li>{technology}</li>)}<li>Google Play Services</li><li>DataStore</li></ul>
+        <div class="system-strip" aria-label="Simplified project flow">
+          <span>Mobile activity</span><i aria-hidden="true">↔</i><span>Wearable data layer</span><i aria-hidden="true">↔</i><span>Watch interaction</span><i aria-hidden="true">→</i><span>Feedback</span>
+        </div>
+      </section>
+
+      <section id="role" class="case-section" data-reveal>
+        <p class="eyebrow">03 / Role</p>
+        <h2>Core application functions across a connected-device product.</h2>
+        <p>As a full-stack developer, Adriel was responsible for core application functions. The portfolio keeps this contribution deliberately broad because the accessible evidence does not support a reliable authorship split for individual features.</p>
+        <div class="case-cards">
+          <article><h3>Cross-device flow</h3><p>Contributed within a system that coordinates activities between the mobile app and smartwatch.</p></article>
+          <article><h3>Application state</h3><p>Worked in a codebase that includes navigation, local persistence, media, and learning-session concerns.</p></article>
+          <article><h3>Team delivery</h3><p>Built as part of a four-person team over approximately one year.</p></article>
+        </div>
+      </section>
+
+      <section id="recognition" class="case-section case-evidence" data-reveal>
+        <p class="eyebrow">04 / Recognition</p>
+        <h2>Selected among the Top 16 teams in the ASEAN AI Hackathon 2026.</h2>
+        <p>No rank, finalist label, participant count, national claim, or additional award is implied.</p>
+        <div class="button-row">
+          <a class="button button-primary" href={project.sourceUrl} target="_blank" rel="noreferrer">View result source <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href={project.repositoryUrl} target="_blank" rel="noreferrer">Public code snapshot <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="source-note">The supplied Facebook share and repository may require access outside the portfolio. The recognition wording above is the approved conservative record.</p>
+      </section>
+    </div>
+  </section>
+</ProjectCaseStudy>

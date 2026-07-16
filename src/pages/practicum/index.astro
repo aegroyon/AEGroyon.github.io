@@ -1,0 +1,141 @@
+---
+import { Picture } from 'astro:assets';
+import ContactShell from '../../components/ContactShell.astro';
+import DocumentActions from '../../components/DocumentActions.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteContent } from '../../data/site';
+import timeline from '../../assets/images/practicum/practicum-timeline.png';
+import reportCover from '../../assets/images/practicum/report-cover.png';
+---
+
+<BaseLayout title={`Practicum and QRAP case study — ${siteContent.name}`} description="Adriel Groyon’s 480-hour System Analyst Internship and QRAP enterprise-system case study at OPTODEV, Inc.">
+  <header class="practicum-hero section-pad">
+    <div class="shell practicum-hero-grid">
+      <div data-reveal>
+        <p class="eyebrow">Practicum / systems analysis / 2026</p>
+        <h1>From business workflow to <em>working system.</em></h1>
+        <p class="page-lede">{siteContent.practicum.contribution}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#case-study">Read the case study</a>
+          <a class="button button-light" href="#report">Open the report</a>
+        </div>
+      </div>
+      <dl class="practicum-summary" data-reveal>
+        <div><dt>Role</dt><dd>{siteContent.practicum.role}</dd></div>
+        <div><dt>Host</dt><dd>{siteContent.practicum.organization} · {siteContent.practicum.department}</dd></div>
+        <div><dt>Period</dt><dd>{siteContent.practicum.period}</dd></div>
+        <div><dt>Hours</dt><dd>{siteContent.practicum.hours}</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <section class="practicum-toc shell" aria-label="Case study contents" data-reveal>
+    <p class="eyebrow">Case study / 16 parts</p>
+    <nav>
+      <a href="#overview">Overview</a><a href="#context">Company context</a><a href="#objectives">Objectives</a><a href="#timeline">Timeline</a>
+      <a href="#leadership">Leadership</a><a href="#purpose">QRAP purpose</a><a href="#architecture">System flow</a><a href="#web">Web application</a>
+      <a href="#worker">Worker service</a><a href="#support">Technical support</a><a href="#collaboration">Collaboration</a><a href="#challenges">Challenges</a>
+      <a href="#skills">Skills</a><a href="#reflection">Reflection</a><a href="#visuals">Safe visuals</a><a href="#report">Final report</a>
+    </nav>
+  </section>
+
+  <div id="case-study" class="practicum-case">
+    <section id="overview" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>01</span><p class="eyebrow">Opening overview and role</p></div>
+      <div class="editorial-copy"><h2>A systems-analysis internship with end-to-end development responsibility.</h2><p>During a 480-hour practicum, Adriel worked as a System Analyst Intern on the Defect QRAP System. The role combined requirements work, prototyping, implementation, integration, testing, stakeholder validation, deployment support, and handover.</p><p>The work was completed under supervisor and stakeholder guidance, with Adriel serving as intern development team lead and primary contributor.</p></div>
+    </section>
+
+    <section id="context" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>02</span><p class="eyebrow">Host company and IT Department</p></div>
+      <div class="editorial-copy"><h2>Software work inside an operational organization.</h2><p>The practicum took place at OPTODEV, Inc. within the IT Department. That setting required the intern team to understand an existing reporting workflow, communicate with stakeholders, and develop within organizational review and approval processes.</p><p>This public case study intentionally omits internal records, production values, infrastructure details, and private stakeholder information.</p></div>
+    </section>
+
+    <section id="objectives" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>03</span><p class="eyebrow">Objectives and responsibilities</p></div>
+      <div class="editorial-copy"><h2>Translate requirements into a maintainable role-based system.</h2><div class="case-cards"><article><h3>Analyze</h3><p>Study workflows, clarify requirements, and turn stakeholder needs into testable system behavior.</p></article><article><h3>Implement</h3><p>Contribute across the web application, worker service, database interaction, shared infrastructure, and interface.</p></article><article><h3>Validate</h3><p>Coordinate scenarios, stakeholder feedback, deployment testing, documentation, and handover.</p></article></div></div>
+    </section>
+
+    <section id="timeline" class="timeline-section section-pad">
+      <div class="shell">
+        <div class="editorial-section compact" data-reveal><div class="section-index"><span>04</span><p class="eyebrow">Timeline and milestones</p></div><div class="editorial-copy"><h2>Four stages across April to July 2026.</h2><p>Requirements and technology onboarding led into coaching and prototyping, then team leadership, integration, deployment, testing, documentation, and the completion of 480 hours.</p></div></div>
+        <figure class="timeline-figure" data-reveal="portrait">
+          <Picture src={timeline} formats={['avif', 'webp']} widths={[720, 1100, 1500]} sizes="(max-width: 1280px) 100vw, 1200px" alt="Timeline showing practicum milestones from April to July 2026" loading="lazy" />
+          <figcaption>Publication-safe practicum timeline reviewed against the privacy checklist.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="leadership" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>05</span><p class="eyebrow">Intern development team leadership</p></div>
+      <div class="editorial-copy"><h2>Coordinate the work while remaining a primary builder.</h2><p>Adriel helped organize intern development work, align implementation tasks, and keep the team moving through feedback and integration. The leadership role remained supervised: decisions were shaped with guidance from the company supervisor and project stakeholders.</p><blockquote>Leadership meant making the work visible, helping the team converge, and staying accountable for implementation.</blockquote></div>
+    </section>
+
+    <section id="purpose" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>06</span><p class="eyebrow">QRAP problem and purpose</p></div>
+      <div class="editorial-copy"><h2>Support structured quality reporting and analysis.</h2><p>The Defect QRAP System was developed as a role-based web application with a supporting unattended worker service and SQL Server data layer. Its purpose was to organize a reporting and analysis workflow into clearer application responsibilities.</p><p>The public portfolio stays at this system level and does not reproduce supplier, product, production, work-order, ticket, or user records.</p></div>
+    </section>
+
+    <section id="architecture" class="architecture-band section-pad" data-reveal>
+      <div class="shell editorial-section compact"><div class="section-index"><span>07</span><p class="eyebrow">Architecture and system workflow</p></div><div class="editorial-copy"><h2>Separate interactive work from unattended processing.</h2><p>The public-safe architecture can be summarized without exposing infrastructure: a role-based web application supports user workflows, a shared data layer coordinates stored information, and a worker service handles scheduled or unattended processing.</p><div class="system-strip system-strip-light" aria-label="Simplified QRAP architecture"><span>Role-based web application</span><i aria-hidden="true">↔</i><span>Shared data layer</span><i aria-hidden="true">↔</i><span>Worker service</span></div><ul class="tag-list tag-list-light"><li>ASP.NET Core Razor Pages</li><li>.NET 9</li><li>C#</li><li>Bootstrap</li><li>SQL Server</li><li>N-tier structure</li></ul></div></div>
+    </section>
+
+    <section id="web" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>08</span><p class="eyebrow">Web Application contributions</p></div>
+      <div class="editorial-copy"><h2>Build role-aware interfaces around validated workflows.</h2><p>Web contributions included translating approved requirements and wireframes into Razor Pages, connecting interface behavior to application services and repositories, and supporting role-based access and workflow states.</p><p>Bootstrap provided the interface foundation, while the application structure separated presentation, application, and data concerns.</p></div>
+    </section>
+
+    <section id="worker" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>09</span><p class="eyebrow">Worker Service contributions</p></div>
+      <div class="editorial-copy"><h2>Support work that should continue outside an active page request.</h2><p>The worker-service portion handled unattended processing as a separate application responsibility. Contributions included service logic, configuration, logging, shared data access, and integration with the wider solution.</p><p>Specific schedules, infrastructure, credentials, and internal processing rules are intentionally omitted.</p></div>
+    </section>
+
+    <section id="support" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>10</span><p class="eyebrow">Technical-support activities</p></div>
+      <div class="editorial-copy"><h2>Delivery included diagnosis, testing, and handover.</h2><p>The practicum extended beyond feature implementation. Adriel supported issue diagnosis, scenario testing, deployment checks, stakeholder demonstrations, documentation, and the handover of the project under IT Department guidance.</p></div>
+    </section>
+
+    <section id="collaboration" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>11</span><p class="eyebrow">Stakeholder and supervisor collaboration</p></div>
+      <div class="editorial-copy"><h2>Short feedback loops shaped the system.</h2><p>Requirements, wireframes, prototypes, and implementation were reviewed with supervisors and stakeholders. Feedback was translated into revised flows, prioritized tasks, and validation scenarios rather than treated as a final-stage approval event.</p></div>
+    </section>
+
+    <section id="challenges" class="challenge-section section-pad">
+      <div class="shell editorial-section compact" data-reveal><div class="section-index"><span>12</span><p class="eyebrow">Challenges and responses</p></div><div class="editorial-copy"><h2>Resolve ambiguity through artifacts, communication, and iteration.</h2><div class="challenge-grid"><article><h3>Changing understanding</h3><p>Used workflow review, wireframes, prototypes, and demonstrations to turn ambiguous expectations into concrete decisions.</p></article><article><h3>Team integration</h3><p>Aligned modules and responsibilities through task coordination, shared conventions, review, and scenario-based integration testing.</p></article><article><h3>Operational readiness</h3><p>Expanded the work from local implementation into deployment checks, logging, documentation, and handover preparation.</p></article></div></div></div>
+    </section>
+
+    <section id="skills" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>13</span><p class="eyebrow">Skills developed</p></div>
+      <div class="editorial-copy"><h2>A broader definition of full-stack work.</h2><ul class="skill-columns"><li>Requirements analysis</li><li>Workflow modeling</li><li>Balsamiq wireframing</li><li>ASP.NET Core Razor Pages</li><li>C# and .NET 9</li><li>SQL Server and stored procedures</li><li>Repository and DTO patterns</li><li>Logging and configuration</li><li>Scenario testing</li><li>Stakeholder communication</li><li>Team coordination</li><li>Deployment and handover</li></ul></div>
+    </section>
+
+    <section id="reflection" class="reflection-section section-pad" data-reveal>
+      <div class="shell editorial-section compact"><div class="section-index"><span>14</span><p class="eyebrow">Professional reflection</p></div><div class="editorial-copy"><h2>The system is also the conversation around it.</h2><p>The practicum reinforced that reliable software depends on more than code. Requirements must be negotiated, decisions documented, responsibilities coordinated, behavior verified, and the final system made understandable to the people who will use and support it.</p><blockquote>Systems analysis became the connective practice between stakeholder need, technical structure, team delivery, and usable software.</blockquote></div></div>
+    </section>
+
+    <section id="visuals" class="editorial-section shell section-pad" data-reveal>
+      <div class="section-index"><span>15</span><p class="eyebrow">Selected sanitized visuals</p></div>
+      <div class="editorial-copy"><h2>One timeline; no internal interface records.</h2><p>Every supplied QRAP visual was reviewed individually. Only the practicum timeline is published. Architecture, workflow, data-domain, login, dashboard, setup, and raw HTML references remain private because they contain or reveal internal process concepts, realistic records, credentials, or production-related data.</p><div class="privacy-note"><strong>Publication boundary</strong><span>No DTRs, journals, waivers, acceptance forms, signed documents, student numbers, private appendices, raw records, infrastructure details, or unapproved photographs are published.</span></div></div>
+    </section>
+
+    <section id="report" class="report-section section-pad">
+      <div class="shell report-grid">
+        <div class="report-copy" data-reveal>
+          <div class="section-index"><span>16</span><p class="eyebrow">Final Narrative Report</p></div>
+          <h2>Read the complete public report.</h2>
+          <p>The finalized 27-page narrative report is the authoritative source for this case study. The public file excludes the appendices listed in its table of contents.</p>
+          <DocumentActions url={siteContent.practicum.reportUrl} label="Narrative Report" viewLabel="View Narrative Report" downloadLabel="Download Report" />
+          <p class="source-note">PDF · 27 pages · finalized public copy</p>
+        </div>
+        <div class="report-cover" data-reveal="portrait">
+          <Picture src={reportCover} formats={['avif', 'webp']} widths={[420, 680, 900]} sizes="(max-width: 1023px) 80vw, 32vw" alt="Cover of Adriel Groyon’s practicum narrative report" loading="lazy" />
+        </div>
+        <div class="report-viewer" data-reveal>
+          <object data={siteContent.practicum.reportUrl} type="application/pdf" aria-label="Embedded practicum narrative report">
+            <p>Your browser cannot display the PDF inline. <a href={siteContent.practicum.reportUrl}>Open the narrative report.</a></p>
+          </object>
+        </div>
+      </div>
+    </section>
+  </div>
+  <ContactShell />
+</BaseLayout>

@@ -1,0 +1,71 @@
+---
+import { Picture } from 'astro:assets';
+import ContactShell from '../../components/ContactShell.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteContent } from '../../data/site';
+import qrapCover from '../../assets/images/practicum/practicum-timeline.png';
+import kushoCover from '../../assets/images/projects/kusho.jpg';
+import airphabetsCover from '../../assets/images/projects/airphabets.jpg';
+import talaCover from '../../assets/images/projects/tala.jpg';
+import hciCover from '../../assets/images/projects/hci-escapes.png';
+import nightsCover from '../../assets/images/projects/nights-light.png';
+import slimeCover from '../../assets/images/projects/slime-wanderers.png';
+
+const projectVisuals = [
+  { image: qrapCover, alt: 'Practicum milestone timeline from April to July 2026' },
+  { image: kushoCover, alt: 'Kusho’ mobile welcome screen with an illustrated letter-learning character' },
+  { image: airphabetsCover, alt: 'Airphabets mobile welcome screen with a cloud character holding a pencil' },
+  { image: talaCover, alt: 'Tala mobile onboarding screen in a purple and yellow interface' },
+];
+const earlierVisuals = { 'hci-escapes': hciCover, 'nights-light': nightsCover, 'slime-wanderers': slimeCover } as const;
+---
+
+<BaseLayout title={`Work — ${siteContent.name}`} description="Featured software case studies and selected earlier work by full-stack developer and systems analyst Adriel Groyon.">
+  <header class="page-hero shell section-pad">
+    <div>
+      <p class="eyebrow" data-reveal>Project index / featured + earlier</p>
+      <h1 data-reveal>Work, arranged<br /><em>for closer reading.</em></h1>
+      <p class="page-lede" data-reveal>Four detailed case studies show how I approach enterprise systems, mobile and wearable experiences, and applied AI. Earlier work preserves the projects that shaped the practice.</p>
+    </div>
+  </header>
+
+  <section class="featured-work section-pad" aria-labelledby="featured-title">
+    <div class="shell">
+      <SectionHeading id="featured-title" eyebrow="Featured / 01—04" title="Recent systems and applications." note="Roles, constraints, technology labels, and outcomes are limited to verified project evidence." />
+      <div class="project-grid">
+        {siteContent.projects.map((project, index) => (
+          <ProjectCard project={project} index={index} image={projectVisuals[index].image} imageAlt={projectVisuals[index].alt} priority={index === 0} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="earlier-work section-pad" aria-labelledby="earlier-title">
+    <div class="shell">
+      <SectionHeading id="earlier-title" eyebrow="Earlier work" title="Experiments that built the foundation." note="Selected academic and early personal work, retained without turning limited records into larger claims." />
+      <div class="earlier-grid">
+        {siteContent.earlierWork.map((project, index) => {
+          const image = project.image ? earlierVisuals[project.image as keyof typeof earlierVisuals] : null;
+          return (
+            <article class:list={['earlier-card', !image && 'earlier-card-text']} data-reveal>
+              {image && (
+                <div class="earlier-cover">
+                  <Picture src={image} formats={['avif', 'webp']} widths={[360, 620]} sizes="(max-width: 767px) 100vw, 33vw" alt="" loading="lazy" />
+                </div>
+              )}
+              <div class="earlier-copy">
+                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <small>{project.technology}</small>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+  <ContactShell />
+</BaseLayout>

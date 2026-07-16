@@ -1,0 +1,21 @@
+---
+import { siteContent } from '../data/site';
+---
+
+<section class="contact-shell section-pad" id="contact" aria-labelledby="contact-title">
+  <div class="shell contact-grid">
+    <div data-reveal>
+      <p class="eyebrow">Contact / open channels</p>
+      <h2 id="contact-title">Let’s build something clear and useful.</h2>
+      <p class="contact-lede">For software roles, project conversations, and professional collaboration, choose the channel that works best.</p>
+    </div>
+    <div class="contact-actions" data-reveal aria-label="Contact and résumé actions">
+      <a href={siteContent.contact.emailUrl}><span aria-hidden="true">@</span><strong>Email</strong><small>{siteContent.contact.email}</small></a>
+      <a href={siteContent.contact.linkedinUrl} target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span><strong>LinkedIn</strong><small>Professional profile</small></a>
+      <a href={siteContent.contact.githubUrl} target="_blank" rel="noreferrer"><span aria-hidden="true">⌘</span><strong>GitHub</strong><small>Public code</small></a>
+      <a href={siteContent.contact.phoneUrl} aria-label="Call Adriel Groyon"><span aria-hidden="true">☎</span><strong>Call</strong><small>Phone</small></a>
+      <a href={siteContent.resume.url} target="_blank" rel="noreferrer"><span aria-hidden="true">↗</span><strong>View Résumé</strong><small>Open PDF</small></a>
+      <a href={siteContent.resume.url} download><span aria-hidden="true">↓</span><strong>Download Résumé</strong><small>Save PDF</small></a>
+    </div>
+  </div>
+</section>

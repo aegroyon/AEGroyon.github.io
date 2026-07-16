@@ -1,0 +1,127 @@
+---
+import { Picture } from 'astro:assets';
+import ContactShell from '../components/ContactShell.astro';
+import DocumentActions from '../components/DocumentActions.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteContent } from '../data/site';
+import avatarPortrait from '../assets/images/adriel-avatar-cutout.png';
+import heroPortrait from '../assets/images/adriel-hero-cutout.png';
+import qrapCover from '../assets/images/practicum/practicum-timeline.png';
+import kushoCover from '../assets/images/projects/kusho.jpg';
+import airphabetsCover from '../assets/images/projects/airphabets.jpg';
+import talaCover from '../assets/images/projects/tala.jpg';
+
+const projectVisuals = [
+  { image: qrapCover, alt: 'Practicum milestone timeline from April to July 2026' },
+  { image: kushoCover, alt: 'Kusho’ mobile welcome screen with an illustrated letter-learning character' },
+  { image: airphabetsCover, alt: 'Airphabets mobile welcome screen with a cloud character holding a pencil' },
+  { image: talaCover, alt: 'Tala mobile onboarding screen in a purple and yellow interface' },
+];
+---
+
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="shell hero-grid">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">{siteContent.introduction.eyebrow}</p>
+        <h1 id="hero-title">Full-stack developer and <em>systems analyst</em> building practical software across web, mobile, and AI.</h1>
+        <p class="hero-intro">Requirements to interface. Data to decision. A practical view of the whole system.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/work/">Explore selected work</a>
+          <a class="button button-quiet" href={siteContent.resume.url} target="_blank" rel="noreferrer">View Résumé <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-portrait" data-reveal="portrait">
+        <div class="portrait-field" aria-hidden="true">
+          <span class="portrait-code">01 / AG</span><span class="portrait-orbit"></span>
+        </div>
+        <Picture
+          src={heroPortrait}
+          formats={['avif', 'webp']}
+          widths={[420, 620, 820]}
+          sizes="(max-width: 767px) 92vw, (max-width: 1100px) 48vw, 620px"
+          alt="Adriel Groyon wearing a light shirt and glasses"
+          loading="eager"
+          fetchpriority="high"
+          class="hero-image"
+        />
+        <p class="portrait-caption"><span>Philippines</span><span>Web · Mobile · Systems</span></p>
+      </div>
+    </div>
+    <div class="shell hero-index" aria-hidden="true"><span>Portfolio / 2026</span><span>Selected systems ↓</span></div>
+  </section>
+
+  <section class="intro-band section-pad" aria-labelledby="intro-title">
+    <div class="shell intro-grid">
+      <div class="avatar-wrap" data-reveal>
+        <Picture src={avatarPortrait} formats={['avif', 'webp']} widths={[128, 192, 256]} sizes="128px" alt="" class="avatar-image" />
+      </div>
+      <div class="intro-statement" data-reveal>
+        <p class="eyebrow">A practical point of view</p>
+        <h2 id="intro-title">Complex beneath the surface.<br />Clear where it matters.</h2>
+        <p>{siteContent.introduction.body}</p>
+      </div>
+      <p class="identity-note" data-reveal>Full-stack developer<br />Systems analyst<br />UI/UX practitioner</p>
+    </div>
+  </section>
+
+  <section class="work-section section-pad" aria-labelledby="selected-work-title">
+    <div class="shell">
+      <SectionHeading
+        id="selected-work-title"
+        eyebrow="Featured work / 01—04"
+        title="Systems shaped by real constraints."
+        note="Practicum, thesis, and hackathon work spanning enterprise web development, mobile and wearable interaction, and applied AI."
+      />
+      <div class="project-grid">
+        {siteContent.projects.map((project, index) => (
+          <ProjectCard
+            project={project}
+            index={index}
+            image={projectVisuals[index].image}
+            imageAlt={projectVisuals[index].alt}
+            priority={index === 0}
+          />
+        ))}
+      </div>
+      <a class="text-link section-link" href="/work/">Browse featured and earlier work <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="practicum-feature section-pad" aria-labelledby="practicum-title">
+    <div class="shell practicum-grid">
+      <div class="practicum-label" data-reveal>
+        <p class="eyebrow">Field note / practicum</p>
+        <p>{siteContent.practicum.period}<br />{siteContent.practicum.hours}</p>
+      </div>
+      <div class="practicum-copy" data-reveal>
+        <h2 id="practicum-title">From requirements to a working enterprise system.</h2>
+        <p><strong>{siteContent.practicum.role}</strong> at {siteContent.practicum.organization} {siteContent.practicum.contribution}</p>
+        <p class="quiet-note">The case study uses only the finalized public report and one privacy-reviewed timeline. Internal records and raw mockups remain private.</p>
+        <a class="button button-light" href="/practicum/">Read the practicum case study</a>
+      </div>
+      <div class="system-motif" aria-hidden="true" data-reveal>
+        <span class="motif-node motif-node-a"></span><span class="motif-node motif-node-b"></span><span class="motif-node motif-node-c"></span>
+        <span class="motif-line motif-line-a"></span><span class="motif-line motif-line-b"></span>
+        <small>DISCOVER<br />DESIGN<br />DELIVER</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="capabilities section-pad" aria-labelledby="capabilities-title">
+    <div class="shell capabilities-grid">
+      <div data-reveal><p class="eyebrow">Working range</p><h2 id="capabilities-title">Across the system,<br />not just the screen.</h2></div>
+      <ol class="capability-list">
+        {siteContent.capabilities.map((capability, index) => <li data-reveal><span>{String(index + 1).padStart(2, '0')}</span>{capability}</li>)}
+      </ol>
+      <div class="capability-note" data-reveal>
+        <p>My systems-analysis practice connects stakeholder needs, workflows, software structure, interfaces, and evidence.</p>
+        <DocumentActions url={siteContent.resume.url} label="Résumé" viewLabel="View Résumé" />
+      </div>
+    </div>
+  </section>
+
+  <ContactShell />
+</BaseLayout>

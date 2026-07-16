@@ -1,0 +1,14 @@
+---
+interface Props {
+  url: string;
+  label: string;
+  viewLabel?: string;
+  downloadLabel?: string;
+}
+const { url, label, viewLabel = `View ${label}`, downloadLabel = 'Download PDF' } = Astro.props;
+---
+
+<div class="document-actions">
+  <a class="button button-primary" href={url} target="_blank" rel="noreferrer">{viewLabel}<span aria-hidden="true">↗</span></a>
+  <a class="button button-quiet" href={url} download>{downloadLabel}<span aria-hidden="true">↓</span></a>
+</div>
