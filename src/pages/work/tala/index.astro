@@ -1,0 +1,48 @@
+---
+import ProjectCaseStudy from '../../../layouts/ProjectCaseStudy.astro';
+import { siteContent } from '../../../data/site';
+import cover from '../../../assets/images/projects/tala.jpg';
+
+const project = siteContent.projects[3];
+---
+
+<ProjectCaseStudy project={project} image={cover} imageAlt="Tala mobile onboarding screen in a purple and yellow interface" description="Tala is an AI-assisted emotional-reflection application designed to offer encouraging, non-diagnostic feedback.">
+  <section class="case-body shell section-pad">
+    <div class="case-nav" data-reveal>
+      <p class="eyebrow">Case study / contents</p>
+      <nav aria-label="Case study sections"><a href="#purpose">Purpose</a><a href="#boundaries">Boundaries</a><a href="#system">System</a><a href="#delivery">Delivery</a></nav>
+    </div>
+    <div class="case-content">
+      <section id="purpose" class="case-section" data-reveal>
+        <p class="eyebrow">01 / Purpose</p>
+        <h2>Encouraging reflection without presenting certainty.</h2>
+        <p>Tala is an AI-assisted emotional-reflection application designed to offer encouraging, non-diagnostic feedback. It supports journaling and guided wellness exercises in a calm, mobile-first interface.</p>
+        <p>The four-member team built the application during a 24-hour Innolympics hackathon. No placement or award is claimed.</p>
+      </section>
+
+      <section id="boundaries" class="case-section" data-reveal>
+        <p class="eyebrow">02 / Product boundaries</p>
+        <h2>Supportive by design; not a therapist or diagnosis.</h2>
+        <p>The application uses guardrails, checking, and verification so emotion-related output is not presented as a certain assessment. It does not diagnose mental-health conditions or present itself as a therapist.</p>
+        <blockquote>Encouraging feedback is the product boundary—not clinical certainty.</blockquote>
+      </section>
+
+      <section id="system" class="case-section" data-reveal>
+        <p class="eyebrow">03 / Verified stack</p>
+        <h2>A mobile-first web application with an explicit safety layer.</h2>
+        <p>The public repository identifies a Next.js and TypeScript application styled with Tailwind CSS. It uses LangChain and LangGraph with Google Gemini, Neon serverless Postgres with pgvector, Drizzle ORM, Serwist for progressive-web-app behavior, and Vitest for tests.</p>
+        <ul class="tag-list" aria-label="Verified technologies">{project.technologies.map((technology) => <li>{technology}</li>)}<li>Gemini</li><li>Drizzle ORM</li><li>Serwist</li><li>Vitest</li></ul>
+        <div class="system-strip" aria-label="Simplified project flow">
+          <span>Reflection input</span><i aria-hidden="true">→</i><span>Safety check</span><i aria-hidden="true">→</i><span>AI orchestration</span><i aria-hidden="true">→</i><span>Supportive response</span>
+        </div>
+      </section>
+
+      <section id="delivery" class="case-section case-evidence" data-reveal>
+        <p class="eyebrow">04 / Delivery</p>
+        <h2>Core application functions under a 24-hour constraint.</h2>
+        <p>Adriel contributed as a full-stack developer responsible for core application functions. The compressed hackathon format required the team to establish a usable mobile-first experience and clear product boundaries quickly.</p>
+        <a class="button button-primary" href={project.repositoryUrl} target="_blank" rel="noreferrer">View public repository <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+  </section>
+</ProjectCaseStudy>

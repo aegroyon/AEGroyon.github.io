@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import ContactShell from '../../components/ContactShell.astro';
+import DocumentActions from '../../components/DocumentActions.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { siteContent } from '../../data/site';
+import avatarPortrait from '../../assets/images/adriel-avatar-cutout.png';
+---
+
+<BaseLayout title={`About — ${siteContent.name}`} description="About Adriel Groyon, a full-stack developer and systems analyst working across web, mobile, UI/UX, systems, and applied AI.">
+  <header class="page-hero about-hero shell section-pad">
+    <div>
+      <p class="eyebrow" data-reveal>Profile / systems + software</p>
+      <h1 data-reveal>Technical structure.<br /><em>Practical attention.</em></h1>
+      <p class="page-lede" data-reveal>{siteContent.introduction.headline}</p>
+    </div>
+    <div class="about-avatar" data-reveal="portrait">
+      <Picture src={avatarPortrait} formats={['avif', 'webp']} widths={[240, 360, 480]} sizes="280px" alt="Adriel Groyon looking down" class="about-avatar-image" />
+    </div>
+  </header>
+
+  <section class="about-grid shell section-pad" aria-labelledby="practice-title">
+    <div data-reveal><p class="eyebrow">Practice</p><h2 id="practice-title">Understanding the workflow before shaping the interface.</h2></div>
+    <div class="about-practice" data-reveal>
+      <p>{siteContent.introduction.body}</p>
+      <p>As a System Analyst Intern, I led an intern development team and contributed across requirements, prototyping, implementation, validation, deployment, and handover under supervisor and stakeholder guidance.</p>
+      <p>I am positioning for full-stack development, systems analysis, and software roles that connect web, mobile, UI/UX, systems thinking, and applied AI.</p>
+      <DocumentActions url={siteContent.resume.url} label="Résumé" viewLabel="View Résumé" />
+    </div>
+    <ol class="capability-list about-capabilities">
+      {siteContent.capabilities.map((capability, index) => <li data-reveal><span>{String(index + 1).padStart(2, '0')}</span>{capability}</li>)}
+    </ol>
+  </section>
+
+  <section class="principles section-pad" aria-labelledby="principles-title">
+    <div class="shell">
+      <p class="eyebrow" data-reveal>How I work</p>
+      <h2 id="principles-title" data-reveal>Useful software is a chain of considered decisions.</h2>
+      <div class="principle-grid">
+        <article data-reveal><span>01</span><h3>Clarify the system</h3><p>Map responsibilities, flows, and constraints before committing to a technical shape.</p></article>
+        <article data-reveal><span>02</span><h3>Build for real use</h3><p>Make implementation choices legible to users, stakeholders, and the people who maintain the system.</p></article>
+        <article data-reveal><span>03</span><h3>Verify the result</h3><p>Use scenario testing, feedback, and careful review to close the gap between intent and behavior.</p></article>
+      </div>
+    </div>
+  </section>
+  <ContactShell />
+</BaseLayout>

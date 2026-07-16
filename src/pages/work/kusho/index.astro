@@ -1,0 +1,53 @@
+---
+import ProjectCaseStudy from '../../../layouts/ProjectCaseStudy.astro';
+import { siteContent } from '../../../data/site';
+import cover from '../../../assets/images/projects/kusho.jpg';
+
+const project = siteContent.projects[1];
+---
+
+<ProjectCaseStudy project={project} image={cover} imageAlt="Kusho’ mobile welcome screen with an illustrated letter-learning character" description="Kusho’ is Adriel Groyon’s defended thesis project: a smartwatch-based air-writing gesture assistive system for early learners.">
+  <section class="case-body shell section-pad">
+    <div class="case-nav" data-reveal>
+      <p class="eyebrow">Case study / contents</p>
+      <nav aria-label="Case study sections"><a href="#purpose">Purpose</a><a href="#approach">Approach</a><a href="#contribution">Contribution</a><a href="#evidence">Evidence</a></nav>
+    </div>
+    <div class="case-content">
+      <section id="purpose" class="case-section" data-reveal>
+        <p class="eyebrow">01 / Purpose</p>
+        <h2>A localized learning workflow across watch and phone.</h2>
+        <p>Kusho’ was designed for early learners working with English alphabets and consonant-vowel-consonant words. It combines still and tutorial content on mobile with air-writing interaction on a Samsung Galaxy smartwatch.</p>
+        <p>The public school context is St. Therese School of Southville – Hawaii Campus. The portfolio treats the project as a technical and interaction-design demonstration; it does not claim measured learning improvements or classroom adoption.</p>
+      </section>
+
+      <section id="approach" class="case-section" data-reveal>
+        <p class="eyebrow">02 / Technical approach</p>
+        <h2>Android modules connected through the wearable data layer.</h2>
+        <p>The public code snapshot contains separate mobile, wearable, and shared modules. Kotlin and Jetpack Compose drive the interfaces, Google Play Services provides phone-watch communication, and TensorFlow Lite supports watch-side gesture inference. Room and DataStore support local application state on mobile.</p>
+        <ul class="tag-list" aria-label="Verified technologies">{project.technologies.map((technology) => <li>{technology}</li>)}<li>Google Play Services</li><li>DataStore</li></ul>
+        <div class="system-strip" aria-label="Simplified project flow">
+          <span>Learning content</span><i aria-hidden="true">→</i><span>Watch gesture</span><i aria-hidden="true">→</i><span>On-device inference</span><i aria-hidden="true">→</i><span>Mobile feedback</span>
+        </div>
+      </section>
+
+      <section id="contribution" class="case-section" data-reveal>
+        <p class="eyebrow">03 / Contribution</p>
+        <h2>Full-stack implementation in a four-person thesis team.</h2>
+        <p>As a full-stack developer and JojiTech co-founder, Adriel contributed across the mobile, wearable, application-data, and interaction layers during approximately one year of development.</p>
+        <div class="case-cards">
+          <article><h3>Cross-device system</h3><p>Worked within the mobile, wearable, and shared-module structure needed for a connected learning flow.</p></article>
+          <article><h3>Learning experience</h3><p>Connected alphabet and CVC-word content with the still, tutorial, practice, and feedback surfaces of the application.</p></article>
+          <article><h3>Thesis iteration</h3><p>Advanced the system through a defended thesis milestone and continued minor revisions.</p></article>
+        </div>
+      </section>
+
+      <section id="evidence" class="case-section case-evidence" data-reveal>
+        <p class="eyebrow">04 / Demonstrated value</p>
+        <h2>A working reference for smartwatch-to-mobile learning interaction.</h2>
+        <p>The verified milestone is the defended thesis. The demonstrated value is a localized workflow that links instructional content on a phone with motion-based input on a smartwatch for early learners.</p>
+        <a class="button button-primary" href={project.repositoryUrl} target="_blank" rel="noreferrer">Public code snapshot <span aria-hidden="true">↗</span></a>
+        <p class="source-note">Safety-oriented public fork/mirror. It should not be read as a complete production-data repository.</p>
+      </section>
+    </div>
+  </section>
+</ProjectCaseStudy>

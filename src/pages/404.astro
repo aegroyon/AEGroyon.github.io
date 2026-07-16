@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteContent } from '../data/site';
+---
+
+<BaseLayout title={`Page not found — ${siteContent.name}`} description="The requested page could not be found." noindex>
+  <section class="not-found shell section-pad">
+    <p class="error-code" aria-hidden="true">404</p>
+    <div><p class="eyebrow">Outside the system</p><h1>This route has no page.</h1><p>The link may have moved, or the address may be incomplete.</p><a class="button button-primary" href="/">Return home</a></div>
+  </section>
+</BaseLayout>

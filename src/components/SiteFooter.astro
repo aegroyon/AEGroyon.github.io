@@ -1,0 +1,22 @@
+---
+import { siteContent } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <p class="footer-name">{siteContent.name}</p>
+      <p class="footer-note">Practical software across web, mobile, systems, and applied AI.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/work/">Work</a>
+      <a href="/practicum/">Practicum</a>
+      <a href="/about/">About</a>
+      <a href={siteContent.contact.emailUrl}>Email</a>
+      <a href={siteContent.contact.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href={siteContent.contact.githubUrl} target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+    <p class="footer-meta">© {year} {siteContent.name}<br />Static Astro site.</p>
+  </div>
+</footer>
